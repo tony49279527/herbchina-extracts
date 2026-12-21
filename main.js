@@ -127,3 +127,35 @@
     }
   }
 })();
+
+// Cookie consent (GA4 Consent Mode v2): analytics denied by default in head;
+// banner lets visitor grant. Choice stored locally.
+(function () {
+  try {
+    var KEY = 'hc-consent';
+    var saved = localStorage.getItem(KEY);
+    if (saved === 'granted' && typeof gtag === 'function') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      return;
+    }
+    if (saved) return;
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', 'Cookie consent');
+    bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#1c2420;color:#f2efe9;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:560px;margin:0 auto';
+    bar.innerHTML = 'We use Google Analytics cookies to understand which pages buyers find useful. ' +
+      '<a href="privacy.html" style="color:#e8b04b">Privacy policy</a><br>' +
+      '<button id="hc-consent-accept" style="margin:10px 8px 0 0;padding:8px 18px;border:0;border-radius:6px;background:#e8b04b;color:#1c2420;font-weight:600;cursor:pointer">Accept</button>' +
+      '<button id="hc-consent-decline" style="margin-top:10px;padding:8px 18px;border:1px solid #8a948e;border-radius:6px;background:transparent;color:#f2efe9;cursor:pointer">Decline</button>';
+    document.body.appendChild(bar);
+    document.getElementById('hc-consent-accept').onclick = function () {
+      localStorage.setItem(KEY, 'granted');
+      if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: 'granted' });
+      bar.remove();
+    };
+    document.getElementById('hc-consent-decline').onclick = function () {
+      localStorage.setItem(KEY, 'denied');
+      bar.remove();
+    };
+  } catch (e) { /* consent banner is best-effort */ }
+})();
