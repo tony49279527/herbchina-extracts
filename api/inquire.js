@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
 
   const subject = `[HerbChina Inquiry] ${product || interest || "Website inquiry"} — ${company || name}`;
   const htmlBody =
-    `<h2>New inquiry from herbchina-extracts.vercel.app</h2>` +
+    `<h2>New inquiry from herbchinaextracts.com</h2>` +
     `<table border="0" cellpadding="6">` +
     `<tr><td><b>Name</b></td><td>${esc(name)}</td></tr>` +
     `<tr><td><b>Email</b></td><td>${esc(email)}</td></tr>` +

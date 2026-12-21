@@ -1,7 +1,7 @@
 # HerbChina Extracts - 线上部署抽检验证脚本
 # 用法: powershell -File scripts/verify-deploy.ps1
 
-$domain = "https://herbchina-extracts.vercel.app"
+$domain = "https://herbchinaextracts.com"
 $pages = @(
     "/turmeric-extract-manufacturers.html",
     "/suppliers.html",

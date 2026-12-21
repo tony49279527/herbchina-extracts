@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-SITE_URL = "https://herbchina-extracts.vercel.app/"
+SITE_URL = "https://herbchinaextracts.com/"
 QUOTA_PROJECT = os.environ.get("GOOGLE_CLOUD_QUOTA_PROJECT", "helloredlight-b2b-seo")
 _CACHED_TOKEN = None
 
